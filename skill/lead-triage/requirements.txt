@@ -1,0 +1,4 @@
+pandas>=2.0
+# Optional, only for `triage.py run` with your own model key:
+# google-genai>=2.0
+# anthropic>=0.40

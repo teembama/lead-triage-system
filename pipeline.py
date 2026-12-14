@@ -75,6 +75,35 @@ def run_pipeline(
             "extraction returned %d results for %d leads" % (len(results), len(leads))
         )
 
+    routed = route_results(leads, results, profile)
+
+    # One queue, ordered by route then score. REVIEW leads used to be appended
+    # unranked after the sorted rows; they are now ranked in place, between
+    # NURTURE and DISQUALIFY.
+    return {
+        "rows": rank_leads(routed),
+        "summary": summarise_routes(routed),
+        "excluded": len(excluded_df),
+        "failed": sum(1 for r in results if r.status == "failed"),
+    }
+
+
+def route_results(
+    leads: list[dict[str, Any]],
+    results: list[Any],
+    profile: Any = None,
+) -> list[dict[str, Any]]:
+    """Score and route each cleaned lead against its extraction result.
+
+    Split out of `run_pipeline` so the headless skill entrypoint can supply
+    extractions produced elsewhere (by the calling agent itself) and still go
+    through exactly the same scoring and routing code as the app.
+    `results` must be index-aligned with `leads`.
+    """
+    if len(results) != len(leads):
+        raise RuntimeError(
+            "extraction returned %d results for %d leads" % (len(results), len(leads))
+        )
     routed: list[dict[str, Any]] = []
     for lead, result in zip(leads, results):
         scores = score_lead(result.extraction, lead, profile)
@@ -103,16 +132,7 @@ def run_pipeline(
             # and stays in the logs.
             record["review_reason"] = ASSESSMENT_FAILED_REVIEW_REASON
         routed.append(record)
-
-    # One queue, ordered by route then score. REVIEW leads used to be appended
-    # unranked after the sorted rows; they are now ranked in place, between
-    # NURTURE and DISQUALIFY.
-    return {
-        "rows": rank_leads(routed),
-        "summary": summarise_routes(routed),
-        "excluded": len(excluded_df),
-        "failed": sum(1 for r in results if r.status == "failed"),
-    }
+    return routed
 
 
 def export_csv(rows: list[dict[str, Any]]) -> bytes:

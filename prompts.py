@@ -261,7 +261,11 @@ def build_retry_suffix(problems: list[str]) -> str:
 
 
 def _show(value: Optional[Any]) -> str:
-    text = "" if value is None else str(value).strip()
+    # A blank cell reaches here as None or, once it has passed through a
+    # DataFrame, as float NaN. Both are "not recorded", never the text "nan".
+    if value is None or (isinstance(value, float) and value != value):
+        return "not recorded"
+    text = str(value).strip()
     return text if text and text != "unknown" else "not recorded"
 
 
