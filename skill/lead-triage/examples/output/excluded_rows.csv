@@ -1,0 +1,4 @@
+row_number,exclusion_reason,lead_id,created,name,email,company,employees,website,title,source,monthly_budget,notes
+6,test_row,L-2006,2024-09-05,Test User,test@test.example,TEST,,,test,test,,"QA test entry, please ignore."
+7,newsletter_signup,L-2007,2024-09-05,Lena,lena@brightfold.example,Brightfold,10-20,brightfold.example,Marketing Lead,webform,,Newsletter signup that landed in the leads sheet by mistake.
+13,empty_row,,,,,,,,,,,

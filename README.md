@@ -114,6 +114,14 @@ Run the app and the tests:
 
 On Windows, if installing fails with a long-path error, create the virtual environment at a shorter path.
 
+## Agent skill (headless)
+
+`skill/lead-triage/` packages the same pipeline as an agent skill, with no Streamlit: a messy CSV goes in and a ranked call list comes out. The calling agent reads each lead's notes against the same prompt and JSON contract the app uses, so no API key is needed; a one-shot mode with your own Gemini or Anthropic key is there for large files. See [`skill/lead-triage/SKILL.md`](skill/lead-triage/SKILL.md) and the worked example in `skill/lead-triage/examples/`.
+
+```bash
+python skill/build_skill.py      # writes dist/lead-triage.zip, SKILL.md at its root
+```
+
 ## Deploy
 
 Streamlit Community Cloud finds `app.py` at the repo root. Set the API key and provider in the app's **Secrets** panel.

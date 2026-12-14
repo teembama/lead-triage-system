@@ -1,0 +1,19 @@
+{
+  "total_processed": 13,
+  "CONTACT_NOW": 4,
+  "NURTURE": 4,
+  "DISQUALIFY": 3,
+  "REVIEW": 2,
+  "excluded_rows": 3,
+  "profile": {
+    "industries": [
+      "Marketing agency",
+      "Lead generation agency"
+    ],
+    "budget_min": 3000.0,
+    "budget_max": 20000.0,
+    "location": null
+  },
+  "extraction": "agent",
+  "unanswered_sent_to_review": 0
+}
